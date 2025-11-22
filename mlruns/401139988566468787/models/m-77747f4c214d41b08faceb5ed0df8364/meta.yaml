@@ -1,0 +1,10 @@
+artifact_location: file:///F:/Projects/dvc-feature-store/mlruns/401139988566468787/models/m-77747f4c214d41b08faceb5ed0df8364/artifacts
+creation_timestamp: 1763829499008
+experiment_id: '401139988566468787'
+last_updated_timestamp: 1763829505212
+model_id: m-77747f4c214d41b08faceb5ed0df8364
+model_type: null
+name: model
+source_run_id: 6736a6f32bdb4858bf094b88b5189693
+status: 2
+status_message: null

@@ -1,0 +1,2 @@
+model_name: customer-churn-rf
+model_version: '1'

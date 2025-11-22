@@ -1,0 +1,14 @@
+artifact_uri: file:///F:/Projects/dvc-feature-store/mlruns/0/d7c7b14c4f1c491cb579628ad670ef4c/artifacts
+end_time: 1763829510916
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: d7c7b14c4f1c491cb579628ad670ef4c
+run_name: batch-inference
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1763829510663
+status: 3
+tags: []
+user_id: dkare

@@ -1,5 +1,5 @@
 version: 1.0.0
-updated_at: '2025-11-22T16:20:32.028232'
+updated_at: '2025-11-22T16:37:58.012415'
 features:
   customer/demographics:
     domain: customer
@@ -7,8 +7,8 @@ features:
     file_path: features\customer\demographics.parquet
     dvc_file_path: features\customer\demographics.parquet.dvc
     schema_version: 1.0.0
-    created_at: '2025-11-22T16:20:26.586604'
-    updated_at: '2025-11-22T16:20:26.586604'
+    created_at: '2025-11-22T16:37:49.977348'
+    updated_at: '2025-11-22T16:37:49.977348'
     created_by: unknown
     row_count: 1000
     size_bytes: 25615
@@ -23,12 +23,12 @@ features:
     file_path: features\transaction\aggregates.parquet
     dvc_file_path: features\transaction\aggregates.parquet.dvc
     schema_version: 1.0.0
-    created_at: '2025-11-22T16:20:29.338044'
-    updated_at: '2025-11-22T16:20:29.338044'
+    created_at: '2025-11-22T16:37:54.017916'
+    updated_at: '2025-11-22T16:37:54.017916'
     created_by: unknown
     row_count: 900
-    size_bytes: 35245
-    dvc_hash: 7d8902f8be3ed07d7255454fe471489f
+    size_bytes: 35260
+    dvc_hash: 3a19fd7770f7b8d6a816542d79b7c70d
     tags:
     - production
     dependencies: []
@@ -38,8 +38,8 @@ features:
     file_path: features\product\features.parquet
     dvc_file_path: features\product\features.parquet.dvc
     schema_version: 1.0.0
-    created_at: '2025-11-22T16:20:32.025242'
-    updated_at: '2025-11-22T16:20:32.025242'
+    created_at: '2025-11-22T16:37:58.008907'
+    updated_at: '2025-11-22T16:37:58.008907'
     created_by: unknown
     row_count: 500
     size_bytes: 17025

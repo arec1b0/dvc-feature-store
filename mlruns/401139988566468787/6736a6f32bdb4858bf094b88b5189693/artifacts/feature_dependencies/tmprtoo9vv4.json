@@ -1,0 +1,19 @@
+{
+  "features": {
+    "feature_names": [
+      "customer/demographics",
+      "transaction/aggregates"
+    ],
+    "feature_versions": {
+      "customer/demographics": "1.0.0",
+      "transaction/aggregates": "1.0.0"
+    },
+    "feature_hashes": {
+      "customer/demographics": "3dda0056709ebf4c6108c8eeb7e83814",
+      "transaction/aggregates": "3a19fd7770f7b8d6a816542d79b7c70d"
+    },
+    "combined_hash": "b107bc144498447c6cd4beed2154c0a9",
+    "created_at": "2025-11-22T16:38:18.832295"
+  },
+  "logged_at": "2025-11-22T16:38:18.833294"
+}

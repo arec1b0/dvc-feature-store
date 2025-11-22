@@ -1,5 +1,5 @@
 outs:
-- md5: 7d8902f8be3ed07d7255454fe471489f
-  size: 35245
+- md5: 3a19fd7770f7b8d6a816542d79b7c70d
+  size: 35260
   hash: md5
   path: aggregates.parquet

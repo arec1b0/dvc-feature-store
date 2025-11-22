@@ -1,0 +1,15 @@
+creation_timestamp: 1763829505256
+current_stage: None
+deployment_job_state: null
+description: null
+last_updated_timestamp: 1763829505256
+model_id: m-77747f4c214d41b08faceb5ed0df8364
+name: customer-churn-rf
+run_id: 6736a6f32bdb4858bf094b88b5189693
+run_link: null
+source: models:/m-77747f4c214d41b08faceb5ed0df8364
+status: READY
+status_message: null
+storage_location: file:///F:/Projects/dvc-feature-store/mlruns/401139988566468787/models/m-77747f4c214d41b08faceb5ed0df8364/artifacts
+user_id: null
+version: 1

@@ -1,0 +1,14 @@
+artifact_uri: file:///F:/Projects/dvc-feature-store/mlruns/401139988566468787/6736a6f32bdb4858bf094b88b5189693/artifacts
+end_time: 1763829505450
+entry_point_name: ''
+experiment_id: '401139988566468787'
+lifecycle_stage: active
+run_id: 6736a6f32bdb4858bf094b88b5189693
+run_name: rf-baseline
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1763829498437
+status: 3
+tags: []
+user_id: dkare

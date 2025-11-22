@@ -1,0 +1,6 @@
+artifact_location: file:///F:/Projects/dvc-feature-store/mlruns/401139988566468787
+creation_time: 1763829498038
+experiment_id: '401139988566468787'
+last_update_time: 1763829498038
+lifecycle_stage: active
+name: customer-churn-prediction
