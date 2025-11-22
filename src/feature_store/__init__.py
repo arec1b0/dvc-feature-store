@@ -9,6 +9,7 @@ from src.feature_store.models import (
     StorageBackend,
 )
 from src.feature_store.registry import RegistryManager
+from src.feature_store.storage import StorageConfig, StorageConfigError, StorageManager
 from src.feature_store.validator import (
     SchemaValidator,
     ValidationIssue,
@@ -33,6 +34,10 @@ __all__ = [
     "StorageBackend",
     # Registry
     "RegistryManager",
+    # Storage
+    "StorageConfig",
+    "StorageConfigError",
+    "StorageManager",
     # Validator
     "SchemaValidator",
     "ValidationIssue",

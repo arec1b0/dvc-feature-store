@@ -1,0 +1,15 @@
+# Validation rules for feature schemas
+validation:
+  strict_columns: false
+  require_schema: true
+  max_null_percentage: 0.1
+
+naming_conventions:
+  column_pattern: "^[a-z][a-z0-9_]*$"
+  domain_pattern: "^[a-z][a-z0-9_]*$"
+  feature_pattern: "^[a-z][a-z0-9_]*$"
+
+data_quality:
+  check_duplicates: true
+  check_null_primary_keys: true
+  check_type_consistency: true
