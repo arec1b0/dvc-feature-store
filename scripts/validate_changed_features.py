@@ -9,6 +9,10 @@ import subprocess
 import sys
 from pathlib import Path
 
+# Fix Windows console encoding
+if sys.platform == "win32":
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
 import yaml
 
 # Add project root to path
@@ -93,7 +97,7 @@ def validate_feature(feature_path: Path) -> tuple[bool, list[str]]:
     schema = load_schema_for_feature(feature_path)
     if schema is None:
         # No schema = warning only, not failure
-        print(f"  ⚠ No schema found for {feature_path}")
+        print(f"  [WARN] No schema found for {feature_path}")
         return True, []
 
     # Validate against schema
@@ -106,7 +110,6 @@ def validate_feature(feature_path: Path) -> tuple[bool, list[str]]:
 
     return result.is_valid, errors
 
-
 def generate_report(results: dict[Path, tuple[bool, list[str]]]) -> str:
     """Generate markdown report of validation results."""
     lines = []
@@ -115,14 +118,14 @@ def generate_report(results: dict[Path, tuple[bool, list[str]]]) -> str:
     failed = [p for p, (valid, _) in results.items() if not valid]
 
     if passed:
-        lines.append("### ✅ Passed Validations")
+        lines.append("### [OK] Passed Validations")
         lines.append("")
         for path in passed:
             lines.append(f"- `{path}`")
         lines.append("")
 
     if failed:
-        lines.append("### ❌ Failed Validations")
+        lines.append("### [FAIL] Failed Validations")
         lines.append("")
         for path in failed:
             _, errors = results[path]
@@ -133,7 +136,6 @@ def generate_report(results: dict[Path, tuple[bool, list[str]]]) -> str:
             lines.append("")
 
     return "\n".join(lines)
-
 
 def main() -> int:
     """Main entry point for validation script."""
@@ -162,9 +164,9 @@ def main() -> int:
         results[feature_path] = (is_valid, errors)
 
         if is_valid:
-            print(f"  ✅ Passed")
+            print("  [OK] Passed")
         else:
-            print(f"  ❌ Failed")
+            print("  [FAIL] Failed")
             for error in errors:
                 print(f"     - {error}")
 

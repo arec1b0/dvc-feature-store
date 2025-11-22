@@ -1,49 +1,100 @@
 """Tests for DVCVersioning."""
 
-import tempfile
-from pathlib import Path
+import gc
+import os
+import shutil
 import subprocess
+import tempfile
+import time
+from pathlib import Path
 
 import pytest
 
 from src.feature_store.versioning import DVCError, DVCVersioning
 
 
+def force_remove_directory(path: Path, max_retries: int = 5) -> None:
+    """Force remove directory with retries for Windows file locking issues."""
+    for attempt in range(max_retries):
+        try:
+            if path.exists():
+                # Force garbage collection to release file handles
+                gc.collect()
+                time.sleep(0.1)
+
+                # On Windows, try to remove read-only flags
+                for root, dirs, files in os.walk(path):
+                    for name in files:
+                        filepath = Path(root) / name
+                        try:
+                            os.chmod(filepath, 0o777)
+                        except (OSError, PermissionError):
+                            pass
+
+                shutil.rmtree(path, ignore_errors=True)
+
+            if not path.exists():
+                return
+        except (OSError, PermissionError):
+            if attempt < max_retries - 1:
+                time.sleep(0.5)
+            else:
+                # Last attempt - ignore errors
+                shutil.rmtree(path, ignore_errors=True)
+
+
 @pytest.fixture
-def dvc_repo() -> Path:
-    """Create a temporary DVC repository for testing."""
-    with tempfile.TemporaryDirectory() as tmpdir:
-        repo_path = Path(tmpdir)
+def dvc_repo(tmp_path: Path) -> Path:
+    """Create a temporary DVC repository for testing.
 
-        # Initialize git
-        subprocess.run(["git", "init"], cwd=repo_path, capture_output=True)
-        subprocess.run(
-            ["git", "config", "user.email", "test@test.com"],
-            cwd=repo_path,
-            capture_output=True,
-        )
-        subprocess.run(
-            ["git", "config", "user.name", "Test"],
-            cwd=repo_path,
-            capture_output=True,
-        )
+    Uses pytest's tmp_path fixture which handles cleanup better on Windows.
+    """
+    repo_path = tmp_path / "test_repo"
+    repo_path.mkdir()
 
-        # Initialize DVC
-        subprocess.run(["dvc", "init"], cwd=repo_path, capture_output=True)
+    # Initialize git
+    subprocess.run(
+        ["git", "init"],
+        cwd=repo_path,
+        capture_output=True,
+        check=True,
+    )
+    subprocess.run(
+        ["git", "config", "user.email", "test@test.com"],
+        cwd=repo_path,
+        capture_output=True,
+        check=True,
+    )
+    subprocess.run(
+        ["git", "config", "user.name", "Test"],
+        cwd=repo_path,
+        capture_output=True,
+        check=True,
+    )
 
-        yield repo_path
+    # Initialize DVC
+    subprocess.run(
+        ["dvc", "init"],
+        cwd=repo_path,
+        capture_output=True,
+        check=True,
+    )
+
+    yield repo_path
+
+    # Cleanup with retries for Windows
+    force_remove_directory(repo_path)
 
 
 class TestDVCVersioning:
     """Tests for DVCVersioning class."""
 
-    def test_init_fails_without_dvc(self) -> None:
+    def test_init_fails_without_dvc(self, tmp_path: Path) -> None:
         """Test that initialization fails without DVC."""
-        with tempfile.TemporaryDirectory() as tmpdir:
-            with pytest.raises(DVCError) as exc_info:
-                DVCVersioning(Path(tmpdir))
+        with pytest.raises(DVCError) as exc_info:
+            DVCVersioning(tmp_path)
 
-            assert "not initialized" in str(exc_info.value).lower()
+        assert "not initialized" in str(exc_info.value).lower()
 
     def test_init_succeeds_with_dvc(self, dvc_repo: Path) -> None:
         """Test that initialization succeeds with DVC."""

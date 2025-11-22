@@ -1,3 +1,49 @@
-version: "1.0.0"
-updated_at: "2024-01-01T00:00:00"
-features: {}
+version: 1.0.0
+updated_at: '2025-11-22T16:20:32.028232'
+features:
+  customer/demographics:
+    domain: customer
+    name: demographics
+    file_path: features\customer\demographics.parquet
+    dvc_file_path: features\customer\demographics.parquet.dvc
+    schema_version: 1.0.0
+    created_at: '2025-11-22T16:20:26.586604'
+    updated_at: '2025-11-22T16:20:26.586604'
+    created_by: unknown
+    row_count: 1000
+    size_bytes: 25615
+    dvc_hash: 3dda0056709ebf4c6108c8eeb7e83814
+    tags:
+    - production
+    - pii
+    dependencies: []
+  transaction/aggregates:
+    domain: transaction
+    name: aggregates
+    file_path: features\transaction\aggregates.parquet
+    dvc_file_path: features\transaction\aggregates.parquet.dvc
+    schema_version: 1.0.0
+    created_at: '2025-11-22T16:20:29.338044'
+    updated_at: '2025-11-22T16:20:29.338044'
+    created_by: unknown
+    row_count: 900
+    size_bytes: 35245
+    dvc_hash: 7d8902f8be3ed07d7255454fe471489f
+    tags:
+    - production
+    dependencies: []
+  product/features:
+    domain: product
+    name: features
+    file_path: features\product\features.parquet
+    dvc_file_path: features\product\features.parquet.dvc
+    schema_version: 1.0.0
+    created_at: '2025-11-22T16:20:32.025242'
+    updated_at: '2025-11-22T16:20:32.025242'
+    created_by: unknown
+    row_count: 500
+    size_bytes: 17025
+    dvc_hash: 52fb41889c3441df859d6a49eac98fb0
+    tags:
+    - staging
+    dependencies: []

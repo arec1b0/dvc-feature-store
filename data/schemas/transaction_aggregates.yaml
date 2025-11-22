@@ -1,0 +1,46 @@
+name: aggregates
+version: "1.0.0"
+description: Aggregated transaction metrics per customer
+primary_keys:
+  - customer_id
+event_timestamp_column: last_transaction_date
+columns:
+  - name: customer_id
+    dtype: string
+    nullable: false
+    description: Customer identifier (FK to customer.demographics)
+
+  - name: total_transactions
+    dtype: int64
+    nullable: false
+    description: Total number of transactions
+
+  - name: total_amount
+    dtype: float64
+    nullable: false
+    description: Sum of all transaction amounts
+
+  - name: avg_transaction_value
+    dtype: float64
+    nullable: false
+    description: Average transaction value
+
+  - name: max_transaction_value
+    dtype: float64
+    nullable: false
+    description: Maximum single transaction value
+
+  - name: favorite_category
+    dtype: string
+    nullable: false
+    description: Most purchased product category
+
+  - name: last_transaction_date
+    dtype: datetime
+    nullable: false
+    description: Timestamp of most recent transaction
+
+tags:
+  - transaction
+  - aggregates
+  - monetary

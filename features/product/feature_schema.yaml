@@ -1,0 +1,42 @@
+columns:
+- description: Unique product identifier
+  dtype: string
+  name: product_id
+  nullable: false
+- description: Product category
+  dtype: string
+  name: category
+  nullable: false
+- description: Product brand name
+  dtype: string
+  name: brand
+  nullable: false
+- description: Current price in USD
+  dtype: float64
+  name: price
+  nullable: false
+- description: Average customer rating (1-5)
+  dtype: float64
+  name: avg_rating
+  nullable: false
+- description: Number of customer reviews
+  dtype: int64
+  name: review_count
+  nullable: false
+- description: Current inventory level
+  dtype: int64
+  name: stock_quantity
+  nullable: false
+- description: Whether product is featured on homepage
+  dtype: boolean
+  name: is_featured
+  nullable: false
+description: Product catalog features for recommendation systems
+name: features
+primary_keys:
+- product_id
+tags:
+- product
+- catalog
+- recommendations
+version: 1.0.0

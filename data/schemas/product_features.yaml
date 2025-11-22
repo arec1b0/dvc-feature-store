@@ -1,0 +1,50 @@
+name: features
+version: "1.0.0"
+description: Product catalog features for recommendation systems
+primary_keys:
+  - product_id
+columns:
+  - name: product_id
+    dtype: string
+    nullable: false
+    description: Unique product identifier
+
+  - name: category
+    dtype: string
+    nullable: false
+    description: Product category
+
+  - name: brand
+    dtype: string
+    nullable: false
+    description: Product brand name
+
+  - name: price
+    dtype: float64
+    nullable: false
+    description: Current price in USD
+
+  - name: avg_rating
+    dtype: float64
+    nullable: false
+    description: Average customer rating (1-5)
+
+  - name: review_count
+    dtype: int64
+    nullable: false
+    description: Number of customer reviews
+
+  - name: stock_quantity
+    dtype: int64
+    nullable: false
+    description: Current inventory level
+
+  - name: is_featured
+    dtype: boolean
+    nullable: false
+    description: Whether product is featured on homepage
+
+tags:
+  - product
+  - catalog
+  - recommendations

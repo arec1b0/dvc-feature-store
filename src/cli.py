@@ -8,6 +8,13 @@ Provides commands for:
 - Pushing/pulling features
 """
 
+import sys
+
+# Fix Windows console encoding
+if sys.platform == "win32":
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
 from datetime import datetime
 from pathlib import Path
 
@@ -391,17 +398,16 @@ def feature_validate(full_name: str, schema_path: str | None) -> None:
     result = validator.validate(df, schema)
 
     if result.is_valid:
-        console.print(f"[bold green]✓ Validation passed for '{full_name}'[/bold green]")
+        console.print(f"[bold green][OK] Validation passed for '{full_name}'[/bold green]")
         if result.warnings:
             console.print("[yellow]Warnings:[/yellow]")
             for warning in result.warnings:
-                console.print(f"  [yellow]![/yellow] {warning}")
+                console.print(f"  [yellow][WARN][/yellow] {warning}")
     else:
-        console.print(f"[bold red]✗ Validation failed for '{full_name}'[/bold red]")
+        console.print(f"[bold red][FAIL] Validation failed for '{full_name}'[/bold red]")
         for error in result.errors:
-            console.print(f"  [red]✗[/red] {error}")
+            console.print(f"  [red][FAIL][/red] {error}")
         raise SystemExit(1)
-
 
 @main.group()
 def remote() -> None:

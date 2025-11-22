@@ -41,3 +41,6 @@ logs/
 # Local configs (secrets)
 configs/local_*.yaml
 .env
+
+# Sample data (generated)
+data/samples/*.parquet

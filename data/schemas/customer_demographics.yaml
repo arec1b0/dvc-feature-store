@@ -1,0 +1,46 @@
+name: demographics
+version: "1.0.0"
+description: Customer demographic information including age, location, and loyalty metrics
+primary_keys:
+  - customer_id
+event_timestamp_column: signup_date
+columns:
+  - name: customer_id
+    dtype: string
+    nullable: false
+    description: Unique customer identifier
+
+  - name: age
+    dtype: int64
+    nullable: false
+    description: Customer age in years
+
+  - name: gender
+    dtype: string
+    nullable: true
+    description: Customer gender (M/F/O)
+
+  - name: country
+    dtype: string
+    nullable: false
+    description: ISO country code
+
+  - name: signup_date
+    dtype: datetime
+    nullable: false
+    description: Account creation timestamp
+
+  - name: is_active
+    dtype: boolean
+    nullable: false
+    description: Whether customer is currently active
+
+  - name: loyalty_score
+    dtype: float64
+    nullable: false
+    description: Loyalty score from 0-100
+
+tags:
+  - pii
+  - customer
+  - demographics

@@ -10,6 +10,10 @@ Verifies that:
 import sys
 from pathlib import Path
 
+# Fix Windows console encoding
+if sys.platform == "win32":
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
 # Add project root to path
 project_root = Path(__file__).parent.parent
 sys.path.insert(0, str(project_root))
@@ -43,7 +47,7 @@ def main() -> int:
     registry_path = features_dir / "registry.yaml"
 
     if not registry_path.exists():
-        print("\n⚠ Registry file not found. Skipping check.")
+        print("\n[WARN] Registry file not found. Skipping check.")
         return 0
 
     # Load registry
@@ -69,7 +73,6 @@ def main() -> int:
 
     # Check file existence for registered features
     for full_name, metadata in registry.features.items():
-        data_path = project_root / metadata.file_path
         dvc_path = project_root / metadata.dvc_file_path
 
         if not dvc_path.exists():
@@ -77,13 +80,13 @@ def main() -> int:
 
     # Report results
     if issues:
-        print("\n❌ Consistency issues found:\n")
+        print("\n[FAIL] Consistency issues found:\n")
         for issue in issues:
             print(f"  - {issue}")
         print(f"\nTotal issues: {len(issues)}")
         return 1
     else:
-        print("\n✅ Registry is consistent with feature files")
+        print("\n[OK] Registry is consistent with feature files")
         print(f"\n  Registered features: {len(registered_features)}")
         print(f"  DVC files found: {len(actual_features)}")
         return 0
