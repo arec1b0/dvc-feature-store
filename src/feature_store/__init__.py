@@ -24,6 +24,16 @@ from src.feature_store.versioning import (
     DVCVersioning,
 )
 
+# Optional MLflow integration
+try:
+    from src.feature_store.mlflow_integration import FeatureSet, FeatureStoreMLflow
+
+    MLFLOW_AVAILABLE = True
+except ImportError:
+    MLFLOW_AVAILABLE = False
+    FeatureSet = None  # type: ignore
+    FeatureStoreMLflow = None  # type: ignore
+
 __all__ = [
     # Models
     "DataType",
@@ -49,4 +59,8 @@ __all__ = [
     "DVCPullResult",
     "DVCPushResult",
     "DVCVersioning",
+    # MLflow (optional)
+    "MLFLOW_AVAILABLE",
+    "FeatureSet",
+    "FeatureStoreMLflow",
 ]
